@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="crossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38a169"/>
+      <stop offset="100%" stop-color="#236e4b"/>
+    </linearGradient>
+    <linearGradient id="crossShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b5a3c"/>
+      <stop offset="100%" stop-color="#123d29"/>
+    </linearGradient>
+    <filter id="subtleDrop" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 3D shadow layer for cross -->
+  <path d="M38 12 H62 C64.2 12 66 13.8 66 16 V38 H88 C90.2 38 92 39.8 92 42 V66 C92 68.2 90.2 70 88 70 H66 V92 C66 94.2 64.2 96 62 96 H38 C35.8 96 34 94.2 34 92 V70 H12 C9.8 70 8 68.2 8 66 V42 C8 39.8 9.8 38 12 38 H34 V16 C34 13.8 35.8 12 38 12 Z" fill="url(#crossShadow)" transform="translate(3, 4)"/>
+
+  <!-- Main Green Medical Cross -->
+  <path d="M38 12 H62 C64.2 12 66 13.8 66 16 V38 H88 C90.2 38 92 39.8 92 42 V66 C92 68.2 90.2 70 88 70 H66 V92 C66 94.2 64.2 96 62 96 H38 C35.8 96 34 94.2 34 92 V70 H12 C9.8 70 8 68.2 8 66 V42 C8 39.8 9.8 38 12 38 H34 V16 C34 13.8 35.8 12 38 12 Z" fill="url(#crossGrad)"/>
+
+  <!-- Document / Pharma Times paper icon in center right -->
+  <g filter="url(#subtleDrop)">
+    <!-- Sheet of paper -->
+    <rect x="42" y="24" width="36" height="52" rx="3" fill="#ffffff" stroke="#0e6982" stroke-width="2.5"/>
+    <!-- Folded corner top right -->
+    <path d="M66 24 L78 36 H68 C66.9 36 66 35.1 66 34 V24 Z" fill="#e2ecf0" stroke="#0e6982" stroke-width="1.5"/>
+    
+    <!-- Header banner in document -->
+    <rect x="47" y="32" width="16" height="3" rx="1.5" fill="#0e6982"/>
+    
+    <!-- Text lines in document -->
+    <rect x="47" y="42" width="26" height="2.5" rx="1" fill="#718096"/>
+    <rect x="47" y="49" width="22" height="2.5" rx="1" fill="#718096"/>
+    <rect x="47" y="56" width="26" height="2.5" rx="1" fill="#718096"/>
+    <rect x="47" y="63" width="18" height="2.5" rx="1" fill="#38a169"/>
+  </g>
+</svg>

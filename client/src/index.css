@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-npt-teal-header: #16627a;
+  --color-npt-teal-dark: #0e586c;
+  --color-npt-teal-darker: #094454;
+  --color-npt-teal-btn: #1a687f;
+  --color-npt-teal-btn-hover: #135265;
+  --color-npt-teal-ice: #e4eff3;
+  --color-npt-teal-ice-hover: #d7e8ee;
+  --color-npt-teal-border: #bcd5de;
+
+  --color-npt-green-olive: #5d8557;
+  --color-npt-green-olive-hover: #4e7249;
+  --color-npt-green-bright: #2ea466;
+  --color-npt-green-active: #48bb78;
+  --color-npt-green-soft: #eef5ea;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f0f4f7;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:not(:disabled),
+[role='button'],
+select:not(:disabled),
+summary,
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+[role='button']:focus-visible,
+button:focus-visible {
+  outline-color: #16627a;
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE STYLING
+   ========================================================================== */
+.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+.dark .bg-white {
+  background-color: #111827 !important;
+  color: #f1f5f9;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: #1e293b !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #1e293b !important;
+}
+
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-50:hover {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-\[\#e4eff3\] {
+  background-color: rgba(22, 98, 122, 0.28) !important;
+  color: #8be8c4 !important;
+}
+
+.dark .bg-\[\#eef5ea\] {
+  background-color: rgba(93, 133, 87, 0.28) !important;
+  color: #a7f3d0 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #1f2937 !important;
+  color: #f8fafc !important;
+  border-color: #374151 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark [role='dialog'][aria-label='Search Nepal Pharma Times'] input[type='search'] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Footer uses the fixed teal navigation color in both themes */
+.dark footer input {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.dark footer input::placeholder {
+  color: #a9ccd4 !important;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes authSlowZoom {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.auth-slide-image {
+  animation: authSlowZoom 7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-slide-image {
+    animation: none;
+  }
+}
+
+/* Admin auth pages keep their light editorial palette even if the public site is in dark mode */
+.dark .admin-auth-shell input {
+  background-color: #ffffff !important;
+  color: #12313c !important;
+  border-color: #d5e3e9 !important;
+}
+
+.dark .admin-auth-shell input::placeholder {
+  color: #91a7b0 !important;
+}
+
+.dark .admin-auth-shell input:disabled {
+  background-color: #f3f7f8 !important;
+  color: #78909a !important;
+}
+
+.dark .admin-auth-shell .bg-white {
+  background-color: #ffffff !important;
+  color: #12313c !important;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 120s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   EDITORIAL BLOG
+   ========================================================================== */
+@keyframes blogRise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.blog-rise {
+  animation: blogRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-rise {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   RICH BLOG CONTENT & EDITOR
+   ========================================================================== */
+.rich-editor-content:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.blog-article-html,
+.rich-editor-content {
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+.blog-article-html > :first-child,
+.rich-editor-content > :first-child {
+  margin-top: 0;
+}
+
+.blog-article-html > :last-child,
+.rich-editor-content > :last-child {
+  margin-bottom: 0;
+}
+
+.blog-article-html p,
+.rich-editor-content p {
+  margin: 0 0 1.2rem;
+}
+
+.blog-article-html > p:first-child::first-letter {
+  float: left;
+  margin: 4px 9px 0 0;
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 0.86;
+  color: #16627a;
+}
+
+.blog-article-html h2,
+.rich-editor-content h2 {
+  margin: 2.1rem 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+@media (min-width: 640px) {
+  .blog-article-html h2 {
+    font-size: 26px;
+  }
+}
+
+.blog-article-html h2::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 0.9em;
+  margin-right: 11px;
+  border-radius: 999px;
+  vertical-align: -0.06em;
+  background: linear-gradient(180deg, #16627a, #5d8557);
+}
+
+.blog-article-html h3,
+.rich-editor-content h3 {
+  margin: 1.7rem 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.blog-article-html h4,
+.rich-editor-content h4 {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.blog-article-html strong,
+.rich-editor-content strong {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.blog-article-html em,
+.rich-editor-content em {
+  font-style: italic;
+}
+
+.blog-article-html u,
+.rich-editor-content u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-article-html s,
+.rich-editor-content s {
+  text-decoration: line-through;
+}
+
+.blog-article-html ul,
+.rich-editor-content ul {
+  margin: 1.2rem 0;
+  padding-left: 1.35rem;
+  list-style: disc;
+}
+
+.blog-article-html ol,
+.rich-editor-content ol {
+  margin: 1.2rem 0;
+  padding-left: 1.45rem;
+  list-style: decimal;
+}
+
+.blog-article-html li,
+.rich-editor-content li {
+  margin: 0.45rem 0;
+  padding-left: 0.25rem;
+}
+
+.blog-article-html li::marker,
+.rich-editor-content li::marker {
+  color: #16627a;
+  font-weight: 700;
+}
+
+.blog-article-html blockquote,
+.rich-editor-content blockquote {
+  margin: 1.7rem 0;
+  padding: 1rem 1.3rem;
+  border-left: 4px solid #16627a;
+  border-radius: 0 14px 14px 0;
+  background: #eff7f9;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-style: italic;
+  line-height: 1.75;
+  color: #0f4f63;
+}
+
+.blog-article-html blockquote p,
+.rich-editor-content blockquote p {
+  margin: 0;
+}
+
+.blog-article-html a,
+.rich-editor-content a {
+  color: #0e586c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(14, 88, 108, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.blog-article-html a:hover,
+.rich-editor-content a:hover {
+  color: #16627a;
+}
+
+.blog-article-html hr,
+.rich-editor-content hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.blog-article-html img,
+.rich-editor-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 14px;
+}
+
+.dark .blog-article-html,
+.dark .rich-editor-content {
+  color: #cbd5e1;
+}
+
+.dark .blog-article-html > p:first-child::first-letter {
+  color: #8be8c4;
+}
+
+.dark .blog-article-html h2,
+.dark .blog-article-html h3,
+.dark .blog-article-html h4,
+.dark .blog-article-html strong,
+.dark .rich-editor-content h2,
+.dark .rich-editor-content h3,
+.dark .rich-editor-content h4,
+.dark .rich-editor-content strong {
+  color: #f8fafc;
+}
+
+.dark .blog-article-html a,
+.dark .rich-editor-content a {
+  color: #8bd3e2;
+}
+
+.dark .blog-article-html li::marker,
+.dark .rich-editor-content li::marker {
+  color: #5fb8cc;
+}
+
+.dark .blog-article-html blockquote,
+.dark .rich-editor-content blockquote {
+  border-left-color: #5fb8cc;
+  background: rgba(22, 98, 122, 0.22);
+  color: #c8eef5;
+}
+
+.dark .blog-article-html hr,
+.dark .rich-editor-content hr {
+  border-color: #1e293b;
+}

@@ -1,0 +1,337 @@
+-- Nepal Pharma Times MySQL Schema
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  token_version INT NOT NULL DEFAULT 0,
+  role VARCHAR(50) NOT NULL DEFAULT 'super_admin',
+  last_login DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admin_password_resets (
+  admin_id INT NOT NULL PRIMARY KEY,
+  code_hash VARCHAR(255) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  attempts INT NOT NULL DEFAULT 0,
+  requested_at DATETIME NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_admin_password_resets_admin
+    FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  role VARCHAR(100) NOT NULL DEFAULT 'Pharmacist',
+  organization VARCHAR(190) NULL,
+  reg_number VARCHAR(100) NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS hero_slides (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  badge VARCHAR(100) NOT NULL,
+  badge_color VARCHAR(80) NOT NULL DEFAULT 'bg-[#e63946]',
+  title VARCHAR(255) NOT NULL,
+  subtitle TEXT NOT NULL,
+  details LONGTEXT NULL,
+  image VARCHAR(500) NOT NULL DEFAULT '/images/hero-lab.jpg',
+  author VARCHAR(120) NOT NULL DEFAULT 'NPT Bureau',
+  publish_date VARCHAR(80) NOT NULL DEFAULT 'May 26, 2026',
+  comments_label VARCHAR(80) NOT NULL DEFAULT '18 comments',
+  link VARCHAR(255) NOT NULL DEFAULT '#news',
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ticker_notices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  badge VARCHAR(100) NOT NULL,
+  badge_color VARCHAR(80) NOT NULL DEFAULT 'bg-red-500',
+  title VARCHAR(500) NOT NULL,
+  publish_date VARCHAR(80) NOT NULL DEFAULT 'Today',
+  category VARCHAR(120) NOT NULL DEFAULT 'DDA Directives',
+  full_content LONGTEXT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS update_cards (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  section_type ENUM('dda_npc', 'local_mfg') NOT NULL DEFAULT 'dda_npc',
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  full_content LONGTEXT NULL,
+  badge VARCHAR(80) NOT NULL DEFAULT 'DDA',
+  icon VARCHAR(60) NOT NULL DEFAULT 'file-text',
+  has_dot TINYINT(1) NOT NULL DEFAULT 0,
+  image VARCHAR(500) NOT NULL DEFAULT '/images/news-price-cap.jpg',
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS research_papers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(300) NOT NULL,
+  author VARCHAR(200) NOT NULL,
+  journal VARCHAR(200) NOT NULL DEFAULT 'Nepal Pharma Research Journal',
+  publish_date VARCHAR(80) NOT NULL,
+  doi VARCHAR(150) NULL,
+  summary TEXT NOT NULL,
+  content LONGTEXT NULL,
+  category VARCHAR(120) NOT NULL DEFAULT 'Pharmaceutics & Production',
+  icon_type VARCHAR(40) NOT NULL DEFAULT 'dna',
+  theme_color VARCHAR(40) NOT NULL DEFAULT 'green',
+  read_time VARCHAR(50) NOT NULL DEFAULT '6 min read',
+  image VARCHAR(500) NOT NULL DEFAULT '/images/hero-lab.jpg',
+  pdf_url VARCHAR(500) NOT NULL DEFAULT '',
+  pdf_name VARCHAR(255) NOT NULL DEFAULT '',
+  pdf_size VARCHAR(60) NOT NULL DEFAULT '',
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  show_in_updates TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS news_notices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ref_no VARCHAR(100) NOT NULL DEFAULT 'NPT/NEWS/2026',
+  title VARCHAR(350) NOT NULL,
+  category VARCHAR(120) NOT NULL DEFAULT 'Industry News',
+  authority VARCHAR(200) NOT NULL DEFAULT 'Nepal Pharma Times Desk',
+  publish_date VARCHAR(80) NOT NULL,
+  urgent TINYINT(1) NOT NULL DEFAULT 0,
+  image VARCHAR(500) NOT NULL DEFAULT '',
+  gallery_images JSON NULL,
+  excerpt TEXT NOT NULL,
+  full_content LONGTEXT NOT NULL,
+  author VARCHAR(120) NOT NULL DEFAULT 'Health Desk Nepal',
+  comments_count INT NOT NULL DEFAULT 0,
+  views_count INT NOT NULL DEFAULT 0,
+  likes_count INT NOT NULL DEFAULT 0,
+  show_on_home TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS news_likes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  news_id INT NOT NULL,
+  visitor_id VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_news_likes_visitor (news_id, visitor_id),
+  CONSTRAINT fk_news_likes_news FOREIGN KEY (news_id) REFERENCES news_notices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS news_comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  news_id INT NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  comment TEXT NOT NULL,
+  is_approved TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_news_comments_news (news_id, is_approved, created_at),
+  CONSTRAINT fk_news_comments_news FOREIGN KEY (news_id) REFERENCES news_notices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  company VARCHAR(200) NOT NULL,
+  department VARCHAR(150) NOT NULL DEFAULT 'Quality Assurance',
+  location VARCHAR(200) NOT NULL,
+  job_type VARCHAR(80) NOT NULL DEFAULT 'Full Time',
+  salary VARCHAR(150) NOT NULL DEFAULT 'Negotiable',
+  experience VARCHAR(150) NOT NULL DEFAULT '1-3 Years',
+  qualification VARCHAR(255) NOT NULL DEFAULT 'B.Pharm / M.Pharm',
+  deadline VARCHAR(80) NOT NULL,
+  openings INT NOT NULL DEFAULT 1,
+  description LONGTEXT NOT NULL,
+  responsibilities JSON NOT NULL,
+  requirements JSON NOT NULL,
+  show_in_sidebar TINYINT(1) NOT NULL DEFAULT 1,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS job_applications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  job_id INT NOT NULL,
+  applicant_name VARCHAR(150) NOT NULL DEFAULT 'Registered Applicant',
+  email VARCHAR(190) NOT NULL DEFAULT '',
+  phone VARCHAR(60) NOT NULL DEFAULT '',
+  npc_number VARCHAR(80) NOT NULL DEFAULT '',
+  qualification VARCHAR(150) NOT NULL DEFAULT '',
+  cover_note TEXT NULL,
+  resume_file_name VARCHAR(255) NOT NULL DEFAULT '',
+  resume_original_name VARCHAR(255) NOT NULL DEFAULT '',
+  status ENUM('pending', 'reviewed', 'shortlisted', 'rejected') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_job_app_job FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS study_materials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  tab_label VARCHAR(120) NOT NULL,
+  tab_sub VARCHAR(120) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  subtitle VARCHAR(255) NOT NULL,
+  badge VARCHAR(100) NOT NULL,
+  overview LONGTEXT NOT NULL,
+  sections JSON NOT NULL,
+  downloads JSON NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS colleges (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  university VARCHAR(180) NOT NULL,
+  college_type VARCHAR(150) NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  established VARCHAR(100) NOT NULL,
+  degrees JSON NOT NULL,
+  intake_seats VARCHAR(120) NOT NULL,
+  recognition VARCHAR(255) NOT NULL,
+  highlights LONGTEXT NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS site_contents (
+  content_key VARCHAR(100) PRIMARY KEY,
+  content_value JSON NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS inquiries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  organization VARCHAR(200) NULL,
+  inquiry_type VARCHAR(100) NOT NULL DEFAULT 'Editorial Inquiry',
+  message LONGTEXT NOT NULL,
+  status ENUM('new', 'read', 'replied', 'archived') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS media_files (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  original_name VARCHAR(255) NOT NULL,
+  file_name VARCHAR(255) NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  mime_type VARCHAR(120) NOT NULL,
+  size_bytes INT NOT NULL,
+  category ENUM('image', 'document') NOT NULL DEFAULT 'image',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS blogs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(300) NOT NULL,
+  slug VARCHAR(320) NOT NULL UNIQUE,
+  category VARCHAR(120) NOT NULL DEFAULT 'Industry Insights',
+  author VARCHAR(150) NOT NULL DEFAULT 'Editorial Desk',
+  author_role VARCHAR(150) NOT NULL DEFAULT 'Pharmaceutical Journalist',
+  publish_date VARCHAR(80) NOT NULL,
+  read_time VARCHAR(50) NOT NULL DEFAULT '5 min read',
+  cover_image VARCHAR(500) NOT NULL DEFAULT '',
+  excerpt TEXT NOT NULL,
+  content LONGTEXT NOT NULL,
+  tags JSON NOT NULL,
+  gallery_images JSON NULL,
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  is_published TINYINT(1) NOT NULL DEFAULT 1,
+  submission_status VARCHAR(20) NOT NULL DEFAULT 'approved',
+  submitter_email VARCHAR(190) NOT NULL DEFAULT '',
+  views_count INT NOT NULL DEFAULT 0,
+  likes_count INT NOT NULL DEFAULT 0,
+  display_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS blog_likes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  blog_id INT NOT NULL,
+  visitor_id VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_blog_visitor (blog_id, visitor_id),
+  CONSTRAINT fk_blog_likes_blog FOREIGN KEY (blog_id) REFERENCES blogs(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS blog_comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  blog_id INT NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  comment TEXT NOT NULL,
+  is_approved TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_blog_comments_blog (blog_id, is_approved, created_at),
+  CONSTRAINT fk_blog_comments_blog FOREIGN KEY (blog_id) REFERENCES blogs(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  status ENUM('subscribed', 'unsubscribed') NOT NULL DEFAULT 'subscribed',
+  token VARCHAR(64) NOT NULL UNIQUE,
+  source VARCHAR(60) NOT NULL DEFAULT 'footer',
+  subscribed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  unsubscribed_at DATETIME NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_newsletter_subscribers_status (status, subscribed_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS newsletter_campaigns (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject VARCHAR(220) NOT NULL,
+  preheader VARCHAR(320) NOT NULL DEFAULT '',
+  category VARCHAR(40) NOT NULL DEFAULT 'general',
+  headline VARCHAR(240) NOT NULL DEFAULT '',
+  intro TEXT NULL,
+  body LONGTEXT NULL,
+  featured_items JSON NULL,
+  cta_label VARCHAR(100) NOT NULL DEFAULT '',
+  cta_url VARCHAR(500) NOT NULL DEFAULT '',
+  status ENUM('draft', 'sending', 'sent', 'failed') NOT NULL DEFAULT 'draft',
+  recipient_count INT NOT NULL DEFAULT 0,
+  sent_count INT NOT NULL DEFAULT 0,
+  failed_count INT NOT NULL DEFAULT 0,
+  last_error VARCHAR(500) NOT NULL DEFAULT '',
+  created_by INT NULL,
+  sent_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_newsletter_campaigns_status (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
