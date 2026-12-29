@@ -16,22 +16,34 @@ const hasClientBuild = fs.existsSync(clientIndexHtml);
 app.use(
   helmet({
     contentSecurityPolicy: false,
+    crossOriginOpenerPolicy: false,
+    originAgentCluster: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
 
-app.use(
-  cors({
+app.use((req, res, next) => {
+  const host = req.get('host');
+  const sameOriginHttp = host ? `http://${host}` : '';
+  const sameOriginHttps = host ? `https://${host}` : '';
+
+  return cors({
     origin(origin, callback) {
-      if (!origin || env.corsOrigins.includes(origin) || env.nodeEnv === 'development') {
+      if (
+        !origin ||
+        origin === sameOriginHttp ||
+        origin === sameOriginHttps ||
+        env.corsOrigins.includes(origin) ||
+        env.nodeEnv === 'development'
+      ) {
         callback(null, true);
       } else {
         callback(new Error(`Origin ${origin} not allowed by CORS`));
       }
     },
     credentials: true,
-  })
-);
+  })(req, res, next);
+});
 
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '5mb' }));
