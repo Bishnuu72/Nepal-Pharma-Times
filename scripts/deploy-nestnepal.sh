@@ -42,11 +42,15 @@ echo ""
 echo "[3/5] Installing backend dependencies..."
 npm --prefix server install --omit=dev
 
-# 4. Install frontend dependencies & build production bundle
+# 4. Build frontend only if client/dist is missing or BUILD_CLIENT=true
 echo ""
-echo "[4/5] Building frontend (client/dist)..."
-npm --prefix client install
-npm --prefix client run build
+if [ "${BUILD_CLIENT:-false}" = "true" ] || [ ! -f "client/dist/index.html" ]; then
+  echo "[4/5] Building frontend (client/dist)..."
+  npm --prefix client install
+  npm --prefix client run build
+else
+  echo "[4/5] Using pre-built frontend (client/dist/index.html already present)."
+fi
 
 # 5. Initialize / verify Nest Nepal MySQL database & seed tables
 echo ""

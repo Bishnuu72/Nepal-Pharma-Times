@@ -3,8 +3,7 @@ node_modules/
 client/node_modules/
 server/node_modules/
 
-# Production build output
-client/dist/
+# Production build output (client/dist is committed for cPanel servers where Vite/Rust bundlers hit CloudLinux thread limits)
 client/dist-ssr/
 
 # Environment variables (never commit secrets)
