@@ -10,6 +10,8 @@ export default function ImageUploader({
   largePreview = false,
   uploadEndpoint = '/api/upload/image',
   showLibrary = true,
+  showUpload = true,
+  placeholder = 'Paste image URL or upload...',
 }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
@@ -61,39 +63,45 @@ export default function ImageUploader({
           type="text"
           value={value || ''}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Paste image URL or upload..."
+          placeholder={placeholder}
           className="flex-1 border border-slate-200 bg-white rounded-lg px-3 py-2 text-[12.5px] text-slate-800 focus:outline-none focus:border-[#16627a]"
         />
 
-        <div className="flex items-center gap-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={uploading}
-            className="inline-flex items-center gap-1.5 bg-[#16627a] hover:bg-[#135265] text-white text-[12px] font-bold px-3 py-2 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
-          >
-            {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-            <span>{uploading ? 'Uploading...' : 'Upload'}</span>
-          </button>
+        {(showUpload || showLibrary) && (
+          <div className="flex items-center gap-2">
+            {showUpload && (
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                  className="inline-flex items-center gap-1.5 bg-[#16627a] hover:bg-[#135265] text-white text-[12px] font-bold px-3 py-2 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+                >
+                  {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                  <span>{uploading ? 'Uploading...' : 'Upload'}</span>
+                </button>
+              </>
+            )}
 
-          {showLibrary && (
-            <button
-              type="button"
-              onClick={openLibrary}
-              className="inline-flex items-center gap-1.5 border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-bold px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
-            >
-              <FolderOpen size={14} />
-              <span>Library</span>
-            </button>
-          )}
-        </div>
+            {showLibrary && (
+              <button
+                type="button"
+                onClick={openLibrary}
+                className="inline-flex items-center gap-1.5 border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-bold px-3 py-2 rounded-lg transition-colors whitespace-nowrap"
+              >
+                <FolderOpen size={14} />
+                <span>Library</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {hint && <p className="text-[11px] text-slate-400">{hint}</p>}

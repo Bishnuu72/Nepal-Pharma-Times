@@ -23,7 +23,7 @@ import RichTextEditor from '../admin/components/RichTextEditor';
 import ImageUploader from '../admin/components/ImageUploader';
 import GalleryUploader from '../admin/components/GalleryUploader';
 import { apiRequest, resolveAssetUrl } from '../services/api';
-import { sanitizeHtml, stripHtml } from '../utils/blogContent';
+import { prepareArticleHtml, stripHtml } from '../utils/blogContent';
 
 const inputClass =
   'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#16627a] focus:ring-4 focus:ring-[#16627a]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100';
@@ -74,7 +74,7 @@ export default function BlogPitchPage() {
     () => (plainContent ? plainContent.split(/\s+/).filter(Boolean).length : 0),
     [plainContent]
   );
-  const previewHtml = useMemo(() => sanitizeHtml(form.content), [form.content]);
+  const previewHtml = useMemo(() => prepareArticleHtml(form.content).html, [form.content]);
   const hasBodyContent = Boolean(plainContent) || /<img\b/i.test(form.content);
   const estimatedRead = Math.max(1, Math.ceil(wordCount / 200));
   const previewLabel = tags[0] ? `#${tags[0]}` : 'Guest Story';
@@ -369,6 +369,7 @@ export default function BlogPitchPage() {
                     value={form.content}
                     onChange={(html) => updateField('content', html)}
                     placeholder="Tell your story... Use the toolbar to format headings, bold text, lists, quotes, and links."
+                    allowImageUpload={false}
                   />
                 ) : (
                   <div className="max-h-[68vh] min-h-[440px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:min-h-[520px] sm:p-7">

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Award,
@@ -92,12 +92,21 @@ function getUniversityLabel(name) {
     .trim();
 }
 
+function scrollToElementOnMobile(element) {
+  if (!element || typeof window === 'undefined') return;
+  if (!window.matchMedia('(max-width: 767px)').matches) return;
+  const top = element.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
 export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma' }) {
   const { data } = useSiteData();
   const [searchParams, setSearchParams] = useSearchParams();
   const [collegeSearch, setCollegeSearch] = useState('');
   const [universityFilter, setUniversityFilter] = useState('All');
   const [previewDoc, setPreviewDoc] = useState(null);
+  const contentRef = useRef(null);
+  const shouldScrollToContentRef = useRef(false);
 
   const pages = data.siteContents?.pages || {};
   const hero = {
@@ -251,12 +260,26 @@ export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma'
 
   const closeViewer = useCallback(() => setPreviewDoc(null), []);
 
+  useEffect(() => {
+    if (!shouldScrollToContentRef.current) return;
+    shouldScrollToContentRef.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      scrollToElementOnMobile(contentRef.current);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeTab]);
+
   const handleTabSelect = (tabId) => {
     setCollegeSearch('');
     setUniversityFilter('All');
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set('section', tabId);
+    shouldScrollToContentRef.current = true;
     setSearchParams(nextParams);
+    if (tabId === activeTab) {
+      shouldScrollToContentRef.current = false;
+      window.requestAnimationFrame(() => scrollToElementOnMobile(contentRef.current));
+    }
   };
 
   const clearCollegeFilters = () => {
@@ -322,7 +345,7 @@ export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma'
 
       <nav
         aria-label="Study material sections"
-        className="mb-6 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
+        className="mb-4 grid grid-cols-2 gap-1.5 md:mb-6 md:grid-cols-3 md:gap-2.5 xl:grid-cols-5"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -332,7 +355,7 @@ export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma'
               key={tab.id}
               type="button"
               aria-current={isSelected ? 'page' : undefined}
-              className={`group flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16627a] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0b1120] ${
+              className={`group flex items-center gap-2 rounded-lg border p-2 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16627a] focus-visible:ring-offset-2 md:gap-3 md:rounded-xl md:p-3.5 dark:focus-visible:ring-offset-[#0b1120] ${
                 isSelected
                   ? 'border-[#16627a] bg-[#16627a] text-white shadow-md shadow-[#16627a]/20'
                   : 'border-slate-200 bg-white text-slate-700 hover:-translate-y-0.5 hover:border-[#b9d5df] hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-[#2d6f82]'
@@ -340,24 +363,24 @@ export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma'
               onClick={() => handleTabSelect(tab.id)}
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors md:h-10 md:w-10 ${
                   isSelected
                     ? 'bg-white/15 text-white'
                     : 'bg-[#e4eff3] text-[#16627a] group-hover:bg-[#d7e8ee] dark:bg-[#16627a]/20 dark:text-[#8be8c4]'
                 }`}
               >
-                <Icon size={19} />
+                <Icon className="h-4 w-4 md:h-[19px] md:w-[19px]" />
               </span>
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block text-[12.5px] font-extrabold leading-snug ${
+                  className={`block text-[11px] font-extrabold leading-tight md:text-[12.5px] md:leading-snug ${
                     isSelected ? 'text-white' : 'text-slate-900 dark:text-white'
                   }`}
                 >
                   {tab.label}
                 </span>
                 <span
-                  className={`mt-0.5 block truncate text-[10.5px] font-medium ${
+                  className={`mt-0.5 block truncate text-[9px] font-medium md:text-[10.5px] ${
                     isSelected ? 'text-white/75' : 'text-slate-500 dark:text-slate-400'
                   }`}
                 >
@@ -369,7 +392,7 @@ export default function StudyMaterialsPage({ initialSection = 'syllabus-diploma'
         })}
       </nav>
 
-      <div className="space-y-6">
+      <div ref={contentRef} className="space-y-6">
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="relative p-5 md:p-6">
             <div

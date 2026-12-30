@@ -25,6 +25,14 @@ const ALLOWED_TAGS = new Set([
   'FIGURE',
   'FIGCAPTION',
   'IMG',
+  'TABLE',
+  'THEAD',
+  'TBODY',
+  'TFOOT',
+  'TR',
+  'TH',
+  'TD',
+  'CAPTION',
 ]);
 
 const DROP_TAGS = new Set([
@@ -44,10 +52,10 @@ const DROP_TAGS = new Set([
   'HEAD',
 ]);
 
-const BLOCK_TAGS = new Set(['P', 'DIV', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'LI']);
+const BLOCK_TAGS = new Set(['P', 'DIV', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'LI', 'TH', 'TD']);
 
 export function isHtmlContent(content = '') {
-  return /<(?:p|div|h[1-6]|ul|ol|li|blockquote|strong|b|em|i|u|a|br|hr|figure|img|pre|code)\b[^>]*>/i.test(
+  return /<(?:p|div|h[1-6]|ul|ol|li|blockquote|strong|b|em|i|u|a|br|hr|figure|img|pre|code|table|thead|tbody|tfoot|tr|th|td|caption)\b[^>]*>/i.test(
     String(content)
   );
 }
@@ -241,6 +249,26 @@ function sanitizeTree(node) {
         return;
       }
 
+      if ((tag === 'TH' || tag === 'TD') && (name === 'colspan' || name === 'rowspan')) {
+        const span = Number.parseInt(attr.value, 10);
+        if (Number.isInteger(span) && span > 1 && span <= 50) {
+          child.setAttribute(name, String(span));
+        } else {
+          child.removeAttribute(name);
+        }
+        return;
+      }
+
+      if (tag === 'TH' && name === 'scope') {
+        const scope = attr.value.toLowerCase();
+        if (['col', 'row', 'colgroup', 'rowgroup'].includes(scope)) {
+          child.setAttribute('scope', scope);
+        } else {
+          child.removeAttribute('scope');
+        }
+        return;
+      }
+
       if (name === 'style' && BLOCK_TAGS.has(tag)) {
         const align = attr.value.match(/text-align\s*:\s*(left|center|right|justify)/i);
         if (align) child.setAttribute('style', `text-align: ${align[1].toLowerCase()}`);
@@ -309,6 +337,18 @@ export function prepareArticleHtml(content = '') {
   const doc = new DOMParser().parseFromString(`<div id="__npt_article">${sanitized}</div>`, 'text/html');
   const root = doc.getElementById('__npt_article');
   if (!root) return { html: sanitized, headings: [] };
+
+  root.querySelectorAll('table').forEach((table) => {
+    if (table.parentElement?.classList.contains('article-table-wrap')) return;
+    const wrapper = doc.createElement('div');
+    wrapper.className = 'article-table-wrap';
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('tabindex', '0');
+    const captionText = (table.querySelector('caption')?.textContent || '').trim();
+    wrapper.setAttribute('aria-label', captionText ? `Table: ${captionText}` : 'Scrollable data table');
+    table.replaceWith(wrapper);
+    wrapper.appendChild(table);
+  });
 
   const headings = [];
   const counts = {};

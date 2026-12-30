@@ -19,7 +19,7 @@ import {
 import ImageUploader from './ImageUploader';
 import GalleryUploader from './GalleryUploader';
 import RichTextEditor from './RichTextEditor';
-import { sanitizeHtml, stripHtml } from '../../utils/blogContent';
+import { prepareArticleHtml, stripHtml } from '../../utils/blogContent';
 import { resolveAssetUrl } from '../../services/api';
 
 const inputClass =
@@ -111,7 +111,7 @@ export default function BlogEditor({ initialForm, editingId = null, onClose, onS
     () => (plainContent ? plainContent.split(/\s+/).filter(Boolean).length : 0),
     [plainContent]
   );
-  const previewHtml = useMemo(() => sanitizeHtml(form.content), [form.content]);
+  const previewHtml = useMemo(() => prepareArticleHtml(form.content).html, [form.content]);
   const hasBodyContent = Boolean(plainContent) || /<img\b/i.test(form.content);
 
   const updateField = (key, value) => {

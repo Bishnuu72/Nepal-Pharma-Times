@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import GalleryUploader from './GalleryUploader';
 import RichTextEditor from './RichTextEditor';
-import { sanitizeHtml, stripHtml, toEditableHtml } from '../../utils/blogContent';
+import { prepareArticleHtml, stripHtml, toEditableHtml } from '../../utils/blogContent';
 import { resolveAssetUrl } from '../../services/api';
 import {
   NEWS_CATEGORIES,
@@ -110,7 +110,7 @@ export default function NewsEditor({ initialForm, editingId = null, onClose, onS
     [plainContent]
   );
   const previewHtml = useMemo(
-    () => sanitizeHtml(toEditableHtml(form.fullContent)),
+    () => prepareArticleHtml(toEditableHtml(form.fullContent)).html,
     [form.fullContent]
   );
   const hasBodyContent = Boolean(plainContent) || /<img\b/i.test(form.fullContent);

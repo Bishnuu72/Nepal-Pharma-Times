@@ -188,7 +188,10 @@ export default function HomePage({
             inquirySubject="Sidebar advertising inquiry — Nepal Pharma Times"
           />
 
-          <HomeStudyPanel onOpenStudyMaterial={onOpenStudyMaterial} />
+          <HomeStudyPanel
+            onOpenStudyMaterial={onOpenStudyMaterial}
+            onViewAll={() => onNavigatePage('Study Materials')}
+          />
 
           <CareerBoard
             onSelectJob={onSelectJob}

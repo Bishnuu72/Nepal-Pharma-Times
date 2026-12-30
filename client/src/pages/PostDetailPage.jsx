@@ -13,7 +13,7 @@ import {
   Heart,
   Newspaper,
 } from 'lucide-react';
-import { sanitizeHtml, toEditableHtml } from '../utils/blogContent';
+import { prepareArticleHtml, toEditableHtml } from '../utils/blogContent';
 import { apiRequest, resolveAssetUrl } from '../services/api';
 import { useSiteData } from '../context/SiteDataContext';
 import { getVisitorId } from '../utils/visitor';
@@ -112,7 +112,7 @@ export default function PostDetailPage({ article, onSelectArticle, onBack, onHom
 
   const rawArticleContent = currentPost.fullContent || currentPost.content || '';
   const articleHtml = useMemo(
-    () => sanitizeHtml(toEditableHtml(rawArticleContent)),
+    () => prepareArticleHtml(toEditableHtml(rawArticleContent)).html,
     [rawArticleContent]
   );
   const galleryImages = Array.isArray(currentPost.galleryImages)
