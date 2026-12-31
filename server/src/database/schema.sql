@@ -335,3 +335,12 @@ CREATE TABLE IF NOT EXISTS newsletter_campaigns (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_newsletter_campaigns_status (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS post_views_daily (
+  post_type ENUM('news', 'blog') NOT NULL,
+  post_id INT NOT NULL,
+  view_date DATE NOT NULL,
+  views_count INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (post_type, post_id, view_date),
+  INDEX idx_post_views_date (view_date, post_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

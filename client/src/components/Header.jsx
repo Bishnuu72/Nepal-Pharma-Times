@@ -13,7 +13,12 @@ export default function Header({
   onToggleTheme
 }) {
   const { data } = useSiteData();
-  const headerSocials = data.siteContents?.general?.headerSocials || {};
+  const general = data.siteContents?.general || {};
+  const headerSocials = {
+    ...(general.footerSocials || {}),
+    ...(general.headerSocials || {}),
+    ...(general.socials || {}),
+  };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState(false);

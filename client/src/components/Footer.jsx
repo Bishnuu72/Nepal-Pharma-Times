@@ -37,7 +37,11 @@ const socialsConfig = [
 export default function Footer() {
   const { data } = useSiteData();
   const general = data.siteContents?.general || {};
-  const footerSocials = general.footerSocials || {};
+  const footerSocials = {
+    ...(general.headerSocials || {}),
+    ...(general.footerSocials || {}),
+    ...(general.socials || {}),
+  };
 
   return (
     <footer className="mt-12 overflow-hidden border-t border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#0b1120] dark:text-slate-300">

@@ -106,7 +106,12 @@ export default function HomePage({
   const home = data.siteContents?.home || {};
   const homeAds = data.siteContents?.adBanners?.home || {};
   const hubCards = home.hubCards || [];
-  const socials = data.siteContents?.general?.headerSocials || data.siteContents?.general?.footerSocials || {};
+  const general = data.siteContents?.general || {};
+  const socials = {
+    ...(general.footerSocials || {}),
+    ...(general.headerSocials || {}),
+    ...(general.socials || {}),
+  };
 
   return (
     <div className="space-y-5 pb-8">

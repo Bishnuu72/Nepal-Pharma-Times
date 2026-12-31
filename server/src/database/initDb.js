@@ -152,6 +152,22 @@ async function migrateSchema() {
       "ALTER TABLE research_papers ADD COLUMN pdf_size VARCHAR(60) NOT NULL DEFAULT '' AFTER pdf_name"
     );
   }
+
+  // Backfill daily view buckets from existing cumulative view counts if empty
+  if ((await countRows('post_views_daily')) === 0) {
+    await query(
+      `INSERT IGNORE INTO post_views_daily (post_type, post_id, view_date, views_count)
+       SELECT 'news', id, DATE(created_at), views_count
+       FROM news_notices
+       WHERE views_count > 0`
+    );
+    await query(
+      `INSERT IGNORE INTO post_views_daily (post_type, post_id, view_date, views_count)
+       SELECT 'blog', id, DATE(created_at), views_count
+       FROM blogs
+       WHERE views_count > 0`
+    );
+  }
 }
 
 export async function initializeDatabase() {

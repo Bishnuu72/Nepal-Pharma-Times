@@ -35,7 +35,7 @@ export default function AdSlot({
     );
     const label = (
       <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-black/55 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-        Advertisement
+        {isSidebar ? 'Ads' : 'Advertisement'}
       </span>
     );
     const external = /^https?:\/\//i.test(targetHref);
@@ -78,7 +78,7 @@ export default function AdSlot({
         className="flex min-h-[270px] flex-col overflow-hidden rounded-xl border border-dashed border-slate-300 bg-gradient-to-br from-[#f7f5ef] via-white to-[#eef5f7] p-5 text-center shadow-[0_18px_50px_-35px_rgba(9,68,84,0.45)] dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800"
       >
         <span className="mx-auto rounded-full border border-slate-200 bg-white/80 px-2.5 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.2em] text-slate-400 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-500">
-          Advertisement
+          Ads
         </span>
         <div className="my-auto flex flex-col items-center py-4">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#16627a]/10 text-[#16627a] dark:bg-[#16627a]/25 dark:text-[#8bd3e2]">

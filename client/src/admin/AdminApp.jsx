@@ -4,7 +4,6 @@ import {
   LayoutDashboard,
   Sparkles,
   Bell,
-  Layers,
   Newspaper,
   Microscope,
   Briefcase,
@@ -32,7 +31,6 @@ import AdminForgotPassword from './AdminForgotPassword';
 import DashboardOverview from './sections/DashboardOverview';
 import HeroManager from './sections/HeroManager';
 import TickerManager from './sections/TickerManager';
-import UpdatesManager from './sections/UpdatesManager';
 import NewsManager from './sections/NewsManager';
 import ResearchManager from './sections/ResearchManager';
 import JobsManager from './sections/JobsManager';
@@ -52,7 +50,6 @@ const navItems = [
   { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'hero', label: 'Hero Selection', icon: Sparkles },
   { id: 'ticker', label: 'Ticker Notices', icon: Bell },
-  { id: 'updates', label: 'DDA & Spotlight', icon: Layers },
   { id: 'news', label: 'News & Notices', icon: Newspaper },
   { id: 'news-comments', label: 'News Comments', icon: MessageSquare },
   { id: 'research', label: 'Research Papers', icon: Microscope },
@@ -138,8 +135,6 @@ export default function AdminApp() {
         return <HeroManager {...props} />;
       case 'ticker':
         return <TickerManager {...props} />;
-      case 'updates':
-        return <UpdatesManager {...props} />;
       case 'news':
         return <NewsManager {...props} />;
       case 'news-comments':

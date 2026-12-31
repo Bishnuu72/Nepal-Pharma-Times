@@ -69,6 +69,12 @@ export const getBlogBySlug = asyncHandler(async (req, res) => {
 
   const blogId = rows[0].id;
   await query('UPDATE blogs SET views_count = views_count + 1 WHERE id = ?', [blogId]);
+  await query(
+    `INSERT INTO post_views_daily (post_type, post_id, view_date, views_count)
+     VALUES ('blog', ?, CURDATE(), 1)
+     ON DUPLICATE KEY UPDATE views_count = views_count + 1`,
+    [blogId]
+  );
   const updated = await query('SELECT * FROM blogs WHERE id = ?', [blogId]);
 
   const commentRows = await query(

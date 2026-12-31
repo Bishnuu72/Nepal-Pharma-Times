@@ -53,6 +53,29 @@ export default function SiteTextEditor({ notify, onDataChanged }) {
       let payload = formData;
       if (rawMode) {
         payload = JSON.parse(rawJson);
+      } else if (activeKey === 'general') {
+        const mergedSocials = {
+          facebook: payload.socials?.facebook || payload.headerSocials?.facebook || payload.footerSocials?.facebook || '',
+          tiktok: payload.socials?.tiktok || payload.headerSocials?.tiktok || '',
+          youtube: payload.socials?.youtube || payload.headerSocials?.youtube || payload.footerSocials?.youtube || '',
+          linkedin: payload.socials?.linkedin || payload.footerSocials?.linkedin || '',
+          x: payload.socials?.x || payload.footerSocials?.x || '',
+        };
+        payload = {
+          ...payload,
+          socials: mergedSocials,
+          headerSocials: {
+            facebook: mergedSocials.facebook,
+            tiktok: mergedSocials.tiktok,
+            youtube: mergedSocials.youtube,
+          },
+          footerSocials: {
+            facebook: mergedSocials.facebook,
+            youtube: mergedSocials.youtube,
+            linkedin: mergedSocials.linkedin,
+            x: mergedSocials.x,
+          },
+        };
       }
       await apiRequest(`/api/site-contents/${activeKey}`, {
         method: 'PUT',
@@ -192,10 +215,84 @@ export default function SiteTextEditor({ notify, onDataChanged }) {
                     {renderField('Footer Email', 'footerEmail')}
                     {renderField('Footer Phone', 'footerPhone')}
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
-                    {renderField('Header Facebook URL', 'headerSocials.facebook')}
-                    {renderField('Header TikTok URL', 'headerSocials.tiktok')}
-                    {renderField('Header YouTube URL', 'headerSocials.youtube')}
+                  <div className="pt-3 border-t border-slate-100 space-y-2.5">
+                    <div>
+                      <h4 className="text-[13px] font-extrabold text-slate-800">
+                        Social Media Links (Header, Homepage Card & Footer)
+                      </h4>
+                      <p className="text-[11.5px] text-slate-500">
+                        Set your social links once here — they automatically update the Header, Homepage Follow Card, and Footer.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block text-[12px] font-bold text-slate-700 mb-1">Facebook URL</label>
+                        <input
+                          type="url"
+                          placeholder="https://facebook.com/nepalpharmatimes"
+                          value={
+                            getNested('socials.facebook') ||
+                            getNested('headerSocials.facebook') ||
+                            getNested('footerSocials.facebook', '')
+                          }
+                          onChange={(e) => setNested('socials.facebook', e.target.value)}
+                          className="w-full border border-slate-200 rounded-md px-3 py-2 text-[13px]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[12px] font-bold text-slate-700 mb-1">TikTok URL</label>
+                        <input
+                          type="url"
+                          placeholder="https://tiktok.com/@nepalpharmatimes"
+                          value={
+                            getNested('socials.tiktok') ||
+                            getNested('headerSocials.tiktok', '')
+                          }
+                          onChange={(e) => setNested('socials.tiktok', e.target.value)}
+                          className="w-full border border-slate-200 rounded-md px-3 py-2 text-[13px]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[12px] font-bold text-slate-700 mb-1">YouTube URL</label>
+                        <input
+                          type="url"
+                          placeholder="https://youtube.com/@nepalpharmatimes"
+                          value={
+                            getNested('socials.youtube') ||
+                            getNested('headerSocials.youtube') ||
+                            getNested('footerSocials.youtube', '')
+                          }
+                          onChange={(e) => setNested('socials.youtube', e.target.value)}
+                          className="w-full border border-slate-200 rounded-md px-3 py-2 text-[13px]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[12px] font-bold text-slate-700 mb-1">LinkedIn URL</label>
+                        <input
+                          type="url"
+                          placeholder="https://linkedin.com/company/nepalpharmatimes"
+                          value={
+                            getNested('socials.linkedin') ||
+                            getNested('footerSocials.linkedin', '')
+                          }
+                          onChange={(e) => setNested('socials.linkedin', e.target.value)}
+                          className="w-full border border-slate-200 rounded-md px-3 py-2 text-[13px]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[12px] font-bold text-slate-700 mb-1">X (Twitter) URL</label>
+                        <input
+                          type="url"
+                          placeholder="https://x.com/nepalpharmatimes"
+                          value={
+                            getNested('socials.x') ||
+                            getNested('footerSocials.x', '')
+                          }
+                          onChange={(e) => setNested('socials.x', e.target.value)}
+                          className="w-full border border-slate-200 rounded-md px-3 py-2 text-[13px]"
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}

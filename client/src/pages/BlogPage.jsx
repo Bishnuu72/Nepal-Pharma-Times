@@ -723,7 +723,11 @@ export default function BlogPage() {
   const editorialEmail =
     general.footerEmail || data.siteContents?.about?.contactInfo?.email || 'info@nepalpharmatimes.com.np';
   const siteLogo = resolveAssetUrl(general.logoUrl || '/Nepal Pharma Times Logo.png');
-  const socials = general.headerSocials || general.footerSocials || {};
+  const socials = {
+    ...(general.footerSocials || {}),
+    ...(general.headerSocials || {}),
+    ...(general.socials || {}),
+  };
   const blogAds = data.siteContents?.adBanners?.blog || {};
 
   const [searchQuery, setSearchQuery] = useState('');

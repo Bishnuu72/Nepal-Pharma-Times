@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Clock, PenLine } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Clock } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import { resolveAssetUrl } from '../services/api';
 import { sortByDateDesc } from '../utils/contentDates';
@@ -60,10 +60,7 @@ export default function HomeBlogShowcase({ onSelectArticle, onViewAll }) {
     <section aria-label="Latest editorial perspectives" className="overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-5 shadow-[0_24px_60px_-48px_rgba(9,68,84,0.45)] dark:border-slate-800 dark:bg-slate-900 sm:p-6">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#5d8557] dark:text-[#9fe0b0]">
-            <PenLine size={12} /> Editorial Perspectives
-          </p>
-          <h2 className="mt-1 text-[20px] font-black tracking-tight text-slate-900 dark:text-white sm:text-[23px]">
+          <h2 className="text-[20px] font-black tracking-tight text-slate-900 dark:text-white sm:text-[23px]">
             Latest Blogs &amp; Insights
           </h2>
         </div>

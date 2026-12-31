@@ -58,6 +58,12 @@ export const getNewsNoticeById = asyncHandler(async (req, res) => {
   }
 
   await query('UPDATE news_notices SET views_count = views_count + 1 WHERE id = ?', [id]);
+  await query(
+    `INSERT INTO post_views_daily (post_type, post_id, view_date, views_count)
+     VALUES ('news', ?, CURDATE(), 1)
+     ON DUPLICATE KEY UPDATE views_count = views_count + 1`,
+    [id]
+  );
   const rows = await query('SELECT * FROM news_notices WHERE id = ? LIMIT 1', [id]);
   const commentRows = await query(
     `SELECT id, name, comment, created_at
